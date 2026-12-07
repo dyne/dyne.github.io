@@ -5,27 +5,6 @@ export const canonicalSoftwareId = value => {
 	return SOFTWARE_ALIASES[id] ?? id;
 };
 
-// Editorial purpose assignments use software.json descriptions/subtitles and
-// the matching local project pages. TBT's page describes performance/poetry;
-// JMX describes audio/video signals; TorTV describes running the Tor network.
-// Unknown projects stay visible in General; remote keywords never infer a role.
-export const SOFTWARE_PURPOSES = [
-	{ id: 'creative-media', title: 'Creative media', ids: ['darkice', 'freej', 'frei0r', 'hasciicam', 'jmx', 'muse', 'tbt', 'webnomad'] },
-	{ id: 'operating-systems', title: 'Operating systems', ids: ['decodeos', 'devuan', 'dynebolic'] },
-	{ id: 'privacy', title: 'Privacy and security', ids: ['conspire', 'darkfi', 'dowse', 'jaromail', 'mactomb', 'tomb', 'tortv', 'yubiswitch'] },
-	{ id: 'developer-tools', title: 'Developer and system tools', ids: ['autorg', 'gitzone', 'harvest', 'sailfish-pool', 'sup', 'zenbridge', 'zenroom', 'zshaolin'] },
-	{ id: 'general', title: 'General', ids: [] },
-];
-
-export function groupSoftwareCatalog(catalog) {
-	const groups = SOFTWARE_PURPOSES.map(purpose => ({ ...purpose, projects: [] }));
-	for (const project of catalog) {
-		const group = groups.find(purpose => purpose.ids.includes(project.id)) ?? groups.at(-1);
-		group.projects.push(project);
-	}
-	return groups.filter(group => group.projects.length);
-}
-
 function usableUrl(value, { allowRelative = true } = {}) {
 	if (typeof value !== 'string') return '';
 	if (allowRelative && /^\/(?!\/)/.test(value)) return value;
@@ -78,7 +57,7 @@ export function normalizeSoftwareCatalog({ local = [], pages = [], remote = [] }
 		const label = destinationLabel(usableUrl(data.destination) || url);
 		const current = projects.get(id);
 		if (current?.actions[0]?.href === url.replace(/\/$/, '') || current?.actions[0]?.href === url) current.actions[0].label = label;
-		add({ id, title, subtitle, description: typeof data.description === 'string' ? data.description : '', url,
+		add({ id, title, subtitle, tags: Array.isArray(data.tags) ? data.tags : [], description: typeof data.description === 'string' ? data.description : '', url,
 			actions: url ? [{ label, href: url }] : [], authored: true });
 	}
 	for (const repo of sorted(remote)) {

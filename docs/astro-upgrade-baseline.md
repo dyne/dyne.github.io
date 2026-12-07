@@ -170,7 +170,7 @@ remain unchanged.
 | --- | --- | --- |
 | `Astro.glob` / legacy collection flags | absent | `finish-content-layer-compatibility`; inventory test; removed-API build error |
 | Content Layer | `src/content.config.ts` imports `getCollection`/`render` consumers from `astro:content` | `finish-content-layer-compatibility`; content/order tests; missing collections or render failure |
-| Vite glob and assets | supported eager `import.meta.glob` in `src/pages/software/index.astro`; `?raw` SVG in `src/pages/index.astro`; `~` alias in config | `upgrade-dependencies-to-astro-six`; software/alias tests; broken URLs or imports |
+| Vite glob and assets | supported eager `import.meta.glob` in `src/pages/software/_catalog.ts`; `?raw` SVG in `src/pages/index.astro`; `~` alias in config | `upgrade-dependencies-to-astro-six`; software/alias tests; broken URLs or imports |
 | Markdown/MDX | `remark-gfm`, `rehype-raw`, raw HTML and MDX components | `decide-markdown-processor`; semantic DOM fixtures; lost GFM/raw HTML/components |
 | Template directives | `set:html`, `is:inline`, and `define:vars` appear in layouts, homepage, Swiper, donate and 404 | `harden-astro-markup-for-rust-compiler`; structural/render tests; unsafe/malformed HTML or hydration break |
 | Svelte islands | `client:only` timeline and `client:visible` homepage timeline | `stabilize-astro-seven-artifact`; browser timeline tests; hydration failure |

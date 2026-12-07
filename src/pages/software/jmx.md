@@ -1,4 +1,5 @@
 ---
+tags: [multimedia, gui, macos]
 layout: ../../layouts/Layout.astro
 title: "JMX :: Javascript Multimedia Crossover"
 description: ""
