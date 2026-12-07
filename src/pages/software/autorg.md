@@ -1,4 +1,5 @@
 ---
+tags: [development, privacy, crypto, linux, macos]
 layout: ~/layouts/Layout.astro
 title: "AutOrg :: autonomous and extensible editor for power users"
 description: ""

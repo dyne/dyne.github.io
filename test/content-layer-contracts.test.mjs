@@ -70,9 +70,10 @@ test('homepage rendering preserves collection counts, sorted project links, and 
 });
 
 test('software eager glob continues to map Markdown pages to canonical trailing-slash URLs', async () => {
-	const source = await readFile('src/pages/software/index.astro', 'utf8');
-	assert.ok(source.includes("import.meta.glob('/src/pages/software/*.md', { eager: true })"));
-	assert.ok(source.includes("url: `/software/${path.split('/').pop()?.replace(/\\.md$/, '')}/`"));
+	const catalog = await readFile(path.join(dist, 'software', 'index.html'), 'utf8');
+	for (const slug of ['autorg', 'decodeos', 'jmx', 'tortv']) {
+		assert.ok(catalog.includes(`href="/software/${slug}/"`), `${slug} has its local Markdown route`);
+	}
 	for (const slug of ['tomb', 'zenroom']) {
 		const page = await readFile(path.join(dist, 'software', slug, 'index.html'), 'utf8');
 		assert.match(page, /<html\b/i, `${slug} URL is generated from the eager Markdown glob`);

@@ -1,0 +1,69 @@
+---
+import { facets } from './_catalog';
+---
+<form aria-label="Filter software" hidden>
+	<div class="fields">
+		{facets.map(facet => (
+			<label>{facet.label}
+				<select name={facet.key}>
+					<option value="">Any</option>
+					{facet.options.map(([value, label]) => <option value={value}>{label}</option>)}
+				</select>
+			</label>
+		))}
+	</div>
+	<div class="summary"><output aria-live="polite"></output><button type="reset">Clear filters</button></div>
+</form>
+<script>
+	const form = document.querySelector<HTMLFormElement>('form[aria-label="Filter software"]');
+	if (form) {
+		const selects = Array.from(form.querySelectorAll('select'));
+		const projects = document.querySelectorAll<HTMLElement>('[data-software-catalog] [data-project-id]');
+		const output = form.querySelector('output')!;
+		const clear = form.querySelector('button')!;
+		function applyFilters() {
+			const active = selects.map(select => select.value).filter(Boolean);
+			let count = 0;
+			for (const project of projects) {
+				const tags = (project.dataset.tags || '').split(' ');
+				project.hidden = !active.every(tag => tags.includes(tag));
+				if (!project.hidden) count++;
+			}
+			output.textContent = count === 0 ? 'No matching projects. Try clearing a filter.' : `${count} ${count === 1 ? 'project' : 'projects'}`;
+			clear.disabled = !active.length;
+		}
+		function restore() {
+			const params = new URLSearchParams(location.search);
+			for (const select of selects) select.value = params.get(select.name) || '';
+			for (const select of selects) if (select.selectedIndex < 0) select.value = '';
+			applyFilters();
+		}
+		function update() {
+			const url = new URL(location.href);
+			for (const select of selects) {
+				if (select.value) url.searchParams.set(select.name, select.value);
+				else url.searchParams.delete(select.name);
+			}
+			history.pushState(null, '', url);
+			applyFilters();
+		}
+		form.addEventListener('change', update);
+		form.addEventListener('reset', e => {
+			e.preventDefault();
+			for (const select of selects) select.value = '';
+			update();
+		});
+		window.addEventListener('popstate', restore);
+		restore();
+		form.hidden = false;
+	}
+</script>
+<style>
+	form { margin: 1.5rem 0 0; }
+	.fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: .75rem; }
+	label { display: grid; gap: .3rem; font-size: .95rem; font-weight: 650; }
+	select { appearance: auto; font: inherit; width: 100%; padding: .6rem; color: inherit; background: white; border: 1px solid var(--color-saccent); border-radius: .4rem; }
+	.summary { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; padding: 1rem 0; font-size: 1rem; }
+	button { text-decoration: underline; cursor: pointer; }
+	button:disabled { visibility: hidden; }
+</style>

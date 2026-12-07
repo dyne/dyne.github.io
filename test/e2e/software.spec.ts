@@ -14,10 +14,12 @@ test('authored catalog and honest actions work without JavaScript', async ({ bro
 		for (const id of expectedIds) expect(ids).toContain(id);
 		const jumps = page.getByRole('navigation', { name: 'Software by purpose' });
 		await expect(jumps.getByRole('link')).toHaveCount(5);
-		await jumps.getByRole('link', { name: 'General', exact: true }).click();
-		await expect(page).toHaveURL(/#software-general$/);
-		await expect(page.locator('#software-general').getByRole('heading', { name: 'General', exact: true })).toBeVisible();
-		await expect(page.locator('#software-general [data-project-id="gestalt"]')).toBeAttached();
+		await expect(page.getByRole('combobox')).toHaveCount(0);
+		await jumps.getByRole('link', { name: /Multimedia/ }).click();
+		await expect(page).toHaveURL(/\/software\/multimedia\/$/);
+		await expect(page.getByRole('heading', { name: 'Multimedia', exact: true })).toBeVisible();
+		await expect(page.locator('[data-project-id="freej"]')).toBeVisible();
+		await page.getByRole('link', { name: 'All software', exact: true }).click();
 		await expect(page.locator('[data-project-id="devuan"]').getByRole('link', { name: 'Download', exact: true })).toHaveAttribute('href', 'https://files.devuan.org/');
 		await expect(page.locator('[data-project-id="harvest"]').getByRole('link', { name: 'Documentation', exact: true })).toHaveAttribute('href', '/software/harvest');
 		for (const link of await page.locator('[data-software-catalog] a').filter({ hasText: /^Download$/ }).all()) expect(await link.getAttribute('href')).not.toMatch(/github\.com/);
@@ -53,16 +55,35 @@ test('catalog supports keyboard focus, reduced motion and 320px reflow', async (
 	expect(overflow).toEqual([]);
 });
 
-test('purpose jumps support keyboard navigation and transfer focus to the chosen section', async ({ page }) => {
+test('filter combinations can be shared, cleared and restored', async ({ page }) => {
+	await page.goto('/software/#all-software');
+	const category = page.getByRole('combobox', { name: 'Category', exact: true });
+	await category.selectOption('multimedia');
+	await page.getByRole('combobox', { name: 'Interface', exact: true }).selectOption('tui');
+	const visible = page.locator('[data-project-id]:visible');
+	await expect(visible).toHaveCount(1);
+	await expect(visible).toHaveAttribute('id', 'muse');
+	await page.reload();
+	await expect(visible).toHaveCount(1);
+	await expect(category).toHaveValue('multimedia');
+	await page.getByRole('combobox', { name: 'Platform', exact: true }).selectOption('windows');
+	await expect(page.getByRole('status')).toContainText('No matching projects');
+	await page.getByRole('button', { name: 'Clear filters' }).click();
+	await expect(visible.first()).toBeVisible();
+	await expect(page).not.toHaveURL(/category=/);
+	await page.goBack();
+	await expect(page.getByRole('status')).toContainText('No matching projects');
+	await page.goto('/software/?category=security&feature=crypto&platform=windows');
+	await expect(page.locator('[data-project-id="zenroom"]')).toBeVisible();
+});
+
+test('category pages support keyboard navigation', async ({ page }) => {
 	await page.goto('/software/');
-	const jumps = page.getByRole('navigation', { name: 'Software by purpose' });
-	await jumps.getByRole('link', { name: 'Creative media', exact: true }).focus();
+	const nav = page.getByRole('navigation', { name: 'Software by purpose' });
+	await nav.getByRole('link', { name: /Privacy/ }).focus();
 	await page.keyboard.press('Tab');
-	const operatingSystems = jumps.getByRole('link', { name: 'Operating systems', exact: true });
-	await expect(operatingSystems).toBeFocused();
-	expect(await operatingSystems.evaluate(el => getComputedStyle(el).outlineStyle)).not.toBe('none');
+	await expect(nav.getByRole('link', { name: /Multimedia/ })).toBeFocused();
 	await page.keyboard.press('Enter');
-	await expect(page).toHaveURL(/#software-operating-systems$/);
-	await expect(page.locator('#software-operating-systems')).toBeFocused();
-	await page.keyboard.press('Tab'); await expect(page.locator('#devuan a').first()).toBeFocused();
+	await expect(page).toHaveURL(/\/software\/multimedia\/$/);
+	await expect(page.getByRole('heading', { name: 'Multimedia', exact: true })).toBeVisible();
 });

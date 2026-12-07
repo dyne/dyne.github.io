@@ -1,0 +1,36 @@
+---
+import { facets } from './_catalog';
+const { projects, heading: Heading = 'h2' } = Astro.props;
+const labels = new Map(facets.flatMap(f => f.options.map(([id, title]) => [id, title] as const)));
+---
+<div class="project-list">
+	{projects.map(project => (
+		<article id={project.id} data-project-id={project.id} data-tags={(project.tags ?? []).join(' ')}>
+			<header>
+				{project.logo && <img src={project.logo} loading="lazy" decoding="async" alt="" width="50" height="50" />}
+				<Heading>{project.url ? <a href={project.url}>{project.title}</a> : project.title}</Heading>
+			</header>
+			<div class="details">
+				{project.subtitle && project.subtitle !== project.description && <p class="subtitle">{project.subtitle}</p>}
+				{project.descriptionIsHtml ? <p set:html={project.description} /> : project.description && <p>{project.description}</p>}
+				{project.tags?.some(tag => labels.has(tag)) && <p class="traits">{project.tags.filter(tag => labels.has(tag)).map(tag => labels.get(tag)).join(' · ')}</p>}
+				{project.actions.length > 0 && <div class="actions">{project.actions.map(action => <a href={action.href}>{action.label}</a>)}</div>}
+			</div>
+		</article>
+	))}
+</div>
+<style>
+	article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--color-baccent); scroll-margin-top: 1rem; }
+	article[hidden] { display: none; }
+	header { display: flex; align-items: flex-start; gap: .85rem; }
+	header img { width: 3rem; height: 3rem; margin: 0; object-fit: contain; }
+	:is(h2,h3) { font-size: clamp(1.3rem, 2.5vw, 2rem); margin: 0; line-height: 1.15; min-width: 0; }
+	:is(h2,h3) a { color: inherit; text-decoration: none; }
+	:is(h2,h3) a:hover { text-decoration: underline; }
+	header, .details { min-width: 0; overflow-wrap: anywhere; }
+	p { margin: 0 0 .6rem; font-size: 1rem; line-height: 1.6; }
+	.subtitle { font-weight: 650; }
+	.traits { color: var(--color-saccent); font-size: .875rem; }
+	.actions { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: 1rem; }
+	@media (max-width: 640px) { article { grid-template-columns: 1fr; gap: .75rem; } }
+</style>

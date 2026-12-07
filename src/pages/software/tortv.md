@@ -1,4 +1,5 @@
 ---
+tags: [network, privacy]
 layout: ../../layouts/Layout.astro
 title: "TorTV :: Run Tor on your TV"
 description: ""

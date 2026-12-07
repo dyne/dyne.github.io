@@ -9,7 +9,7 @@ test('Astro upgrade inventory classifies removed APIs and compatibility surfaces
 		source('docs/astro-upgrade-baseline.md'),
 		source('astro.config.mjs'),
 		source('src/content.config.ts'),
-		source('src/pages/software/index.astro'),
+		source('src/pages/software/_catalog.ts'),
 		source('src/components/homepage/WhoWeAre.astro'),
 	]);
 
@@ -32,7 +32,7 @@ test('Astro upgrade inventory classifies removed APIs and compatibility surfaces
 		'removed/legacy configuration is absent'
 	);
 	assert.match(content, /from 'astro:content'/, 'content APIs have an explicit owner');
-	assert.match(software, /import\.meta\.glob\(/, 'supported Vite glob is inventoried');
+	assert.match(software, /import\.meta\.glob\b/, 'supported Vite glob is inventoried');
 	assert.doesNotMatch(whoWeAre, /bg-\$\{/, 'dynamic Tailwind construction is removed for Tailwind 4 scanning');
 	assert.match(whoWeAre, /keywordColorClasses/, 'keyword colors use explicit scanned utility mappings');
 	assert.match(whoWeAre, /rotationClasses/, 'keyword rotations use explicit scanned utility mappings');

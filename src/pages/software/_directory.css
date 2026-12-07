@@ -1,0 +1,7 @@
+main.software-directory { max-width: 76rem; padding-inline: clamp(1rem, 4vw, 3rem); }
+.software-directory h1 { font-size: clamp(1.75rem, 4vw, 3.5rem); overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+	main.software-directory { padding-inline: 16px; }
+	.software-directory .categories strong,
+	.software-directory #all-title { font-size: clamp(1.1rem, 6vw, 1.65rem); overflow-wrap: anywhere; }
+}
