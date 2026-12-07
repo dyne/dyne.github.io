@@ -1,5 +1,5 @@
 ---
 layout: ~/layouts/redirect.astro
-title: "FreeJ :: Free Video Mixer"
-destination: /freej
+title: "FreeJ video mixer"
+destination: https://dyne.org/freej/
 ---
