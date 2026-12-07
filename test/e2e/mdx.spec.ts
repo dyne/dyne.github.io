@@ -2,12 +2,11 @@ import { expect, test } from '@playwright/test';
 
 test('MDX routes retain their layouts and rendered Astro component content', async ({ page }) => {
 	await page.route('https://cdn.jsdelivr.net/ghost/**', route => route.fulfill({ contentType: 'application/javascript', body: '' }));
-	for (const route of ['conspire', 'freej', 'gestalt-concept', 'jaromail', 'promptline']) {
+	for (const route of ['conspire', 'gestalt-concept', 'jaromail', 'promptline']) {
 		const response = await page.goto(`/${route}/`);
 		expect(response?.status()).toBe(200);
 		await expect(page.locator('main')).toBeVisible();
 		await expect(page.locator('main h1').first()).toBeVisible();
-		if (route === 'freej') await expect(page.getByRole('heading', { name: 'Features', level: 1, exact: true })).toBeVisible();
 		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://dyne.org/${route}/`);
 	}
 	// This MDX entry is a legacy redirect; inspect the stub without visiting the external blog.

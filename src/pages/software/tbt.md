@@ -59,7 +59,7 @@ For licensing information see the [GNU General Public License](http://www.gnu.o
 
 ### Source code
 
-Latest stable release is 1.1 (09 April 2012) more about it in the [NEWS](http://files.dyne.org/tbt/NEWS) and [ChangeLog](http://files.dyne.org/freej/ChangeLog).
+Latest stable release is 1.1 (09 April 2012) more about it in the [NEWS](http://files.dyne.org/tbt/NEWS) and [ChangeLog](https://files.dyne.org/tbt/ChangeLog).
 
 Source releases are checked and signed by [Jaromil](http://rastasoft.org/) using [GnuPG](http://www.gnupg.org/).
 

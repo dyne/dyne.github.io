@@ -66,10 +66,10 @@
   },
   {
     "id": "freej",
-    "title": "FreeJ",
-    "subtitle": "Live Video Coding",
-    "description": "Video mixer for live video manipulation in dance theater, veejaying, medical visualization and TV. Developed in 2001 by <a href='https://jaromil.dyne.org' target='_blank'>Jaromil</a>, used in many performances around the world, historically the <b>first live-coding software on GNU/Linux</b>.",
-    "url": "/freej",
+    "title": "FreeJ video mixer",
+    "subtitle": "Live video editing and compositing",
+    "description": "A live video editor and compositor for performance, and a post-production tool for mixing pictures, sound and titles. <a href='https://jaromil.dyne.org'>Denis Roio</a> began developing it in 2001 for dance theatre.",
+    "url": "https://dyne.org/freej/",
     "logo": "/images/logos/ipernav-trans.png",
     "tags": ["media"]
   },

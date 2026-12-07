@@ -51,3 +51,11 @@ test('every generated static redirect has recoverable no-JavaScript metadata and
 		assert.doesNotMatch(html, /\b301\b|\bpermanent redirect\b/i, `${route} does not claim an HTTP redirect`);
 	}
 });
+
+test('the legacy FreeJ route hands off to the independently published project site', async () => {
+	const html = await readFile(path.join(dist, 'software/freej/index.html'), 'utf8');
+	const nodes = elements(parse(html));
+	const canonical = nodes.find(node => node.tagName === 'link' && attribute(node, 'rel') === 'canonical');
+	assert.equal(attribute(canonical, 'href'), 'https://dyne.org/freej/');
+	await assert.rejects(readFile(path.join(dist, 'freej/index.html')), { code: 'ENOENT' });
+});

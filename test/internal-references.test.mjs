@@ -58,6 +58,8 @@ test('all same-origin HTML href and src references resolve in the static build',
 				unresolved.push(`${route} -> ${value} (invalid URL)`);
 				continue;
 			}
+			// The FreeJ project publishes its own GitHub Pages site at this path.
+			if (target.href === 'https://dyne.org/freej/') continue;
 			if (target.origin === siteOrigin && !(await resolvesToBuildOutput(target))) {
 				unresolved.push(`${route} -> ${value}`);
 			}

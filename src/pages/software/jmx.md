@@ -16,13 +16,13 @@ For instance, JMX can run the signal of a **webcam** into filters and overlaying
 
 JMX is written in Objective-C released as free and open source (**GNU GPLv3**) and makes use of the Quicktime multimedia framework on Apple computers (**OSX Darwin**): CoreAudio, CoreVideo, CoreGraphics, CoreImage.
 
-[![go to FreeJ](https://www.dyne.org/wp-content/uploads/2011/12/ipernav-trans.png)](https://www.dyne.org/software/freej)
+[![go to FreeJ](https://www.dyne.org/wp-content/uploads/2011/12/ipernav-trans.png)](https://dyne.org/freej/)
 
 # History
 
-JMX takes birth from the [FreeJ experience](https://www.dyne.org/software/freej), growing as an independent codebase written and maintained by Xant.
+JMX takes birth from the [FreeJ experience](https://dyne.org/freej/), growing as an independent codebase written and maintained by Xant.
 
-[GNU/Linux users should direct their interest to FreeJ](https://www.dyne.org/software/freej) because JMX code is so far too dependent from Apple/OSX.
+[GNU/Linux users should direct their interest to FreeJ](https://dyne.org/freej/) because JMX code is so far too dependent from Apple/OSX.
 
 FreeJ is the GNU/Linux codebase of visions shared among fellow developers and friends, maintained by Jaromil and gathering through the years contributions by Xant himself, Kysucix, Mr.Goil, Fred\_99, Shammash and Godog, Caedes, Lluis, Rama, Acracia and Andy.
 

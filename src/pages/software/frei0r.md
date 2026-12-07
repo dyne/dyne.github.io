@@ -20,7 +20,7 @@ Frei0r has been developed with production video software in mind, not video play
 
 # Current Status
 
-Frei0r is mostly adopted on GNU/Linux and OSX platforms, counts more than 100 plugins and is used by several video software applications: [FFMpeg](http://ffmpeg.org), [PureData](http://www.artefacte.org/pd/), [Open Movie Editor](http://openmovieeditor.sourceforge.net/), [DVEdit](http://www.freenet.org.nz/dvedit), [Gephex](http://www.gephex.org/), [LiVES](http://lives.sf.net), [FreeJ](http://freej.dyne.org), [VeeJay](http://veejayhq.net), [MLT](http://www.mltframework.org/), [KDEnLive](http://www.kdenlive.org/), [Shotcut](http://www.shotcut.org/) and [flowblade](http://code.google.com/p/flowblade/). Find our more on the [Wikipedia page about Frei0r](http://en.wikipedia.org/wiki/Frei0r), where also contributions are welcome to complete our documentation.
+Frei0r is mostly adopted on GNU/Linux and OSX platforms, counts more than 100 plugins and is used by several video software applications: [FFMpeg](http://ffmpeg.org), [PureData](http://www.artefacte.org/pd/), [Open Movie Editor](http://openmovieeditor.sourceforge.net/), [DVEdit](http://www.freenet.org.nz/dvedit), [Gephex](http://www.gephex.org/), [LiVES](http://lives.sf.net), [FreeJ](https://dyne.org/freej/), [VeeJay](http://veejayhq.net), [MLT](http://www.mltframework.org/), [KDEnLive](http://www.kdenlive.org/), [Shotcut](http://www.shotcut.org/) and [flowblade](http://code.google.com/p/flowblade/). Find our more on the [Wikipedia page about Frei0r](http://en.wikipedia.org/wiki/Frei0r), where also contributions are welcome to complete our documentation.
 
 [Latest release announcement](https://lists.dyne.org/lurker/message/20191207.134811.c6090a85.en.html)
 
