@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 import { parse } from 'parse5';
-import { groupSoftwareCatalog, normalizeSoftwareCatalog } from '../src/lib/software-catalog.mjs';
+import { normalizeSoftwareCatalog } from '../src/lib/software-catalog.mjs';
 import { loadGitHubRepositories } from '../src/lib/remote-content.mjs';
 
 const repository = (name, extra = {}) => ({ name, html_url: `https://github.com/dyne/${name}`, ...extra });
@@ -101,36 +101,19 @@ test('static catalog retains every authored JSON and Markdown identity exactly o
 	assert.equal(ids.filter(id => id === 'jaromail').length, 1);
 });
 
-test('purpose grouping preserves authored and unmatched remote projects once with a general fallback', () => {
-	const catalog = normalizeSoftwareCatalog({ local: [{ id: 'tomb', title: 'Tomb' }, { id: 'gestalt' }], remote: [repository('remote-tool'), repository('Tomb')] });
-	const groups = groupSoftwareCatalog(catalog);
-	assert.deepEqual(groups.map(group => group.id), ['privacy', 'general']);
-	assert.deepEqual(groups[0].projects.map(project => project.id), ['tomb']);
-	assert.deepEqual(groups[1].projects.map(project => project.id), ['gestalt', 'remote-tool']);
-	assert.deepEqual(groups.flatMap(group => group.projects).map(project => project.id).sort(), catalog.map(project => project.id).sort());
-});
-
-test('static purpose links target unique sections with a coherent heading hierarchy', async () => {
+test('category links lead to static pages containing precisely their classified projects', async () => {
 	const document = parse(await readFile('dist/software/index.html', 'utf8'));
-	const nav = find(document, node => node.tagName === 'nav' && attrs(node)['aria-label'] === 'Software by purpose')[0];
-	assert.ok(nav);
-	const links = find(nav, node => node.tagName === 'a');
-	assert.equal(links.length, 5);
-	const catalog = find(document, node => 'data-software-catalog' in attrs(node))[0];
-	const allIds = find(catalog, node => attrs(node).id).map(node => attrs(node).id);
-	assert.equal(new Set(allIds).size, allIds.length);
-	for (const link of links) {
-		const target = attrs(link).href.slice(1);
-		const section = find(document, node => attrs(node).id === target)[0];
-		assert.equal(section.tagName, 'section');
-		assert.equal(attrs(section).tabindex, '-1');
-		assert.equal(find(section, node => node.tagName === 'h2').length, 1);
-		const projects = find(section, node => attrs(node)['data-project-id']);
-		assert.ok(projects.length);
-		for (const project of projects) assert.equal(find(project, node => node.tagName === 'h3').length, 1);
+	const projects = find(document, node => attrs(node)['data-project-id']);
+	const nav = find(document, node => attrs(node)['aria-label'] === 'Software by purpose')[0];
+	const paths = find(nav, node => node.tagName === 'a').map(node => attrs(node).href);
+	const categories = ['privacy', 'multimedia', 'development', 'security', 'network'];
+	assert.deepEqual(paths, categories.map(category => `/software/${category}/`));
+	for (const category of categories) {
+		const page = parse(await readFile(`dist/software/${category}/index.html`, 'utf8'));
+		const expected = projects.filter(node => attrs(node)['data-tags'].split(' ').includes(category));
+		const actual = find(page, node => attrs(node)['data-project-id']);
+		assert.ok(actual.length > 0, category);
+		assert.deepEqual(actual.map(node => attrs(node)['data-project-id']), expected.map(node => attrs(node)['data-project-id']));
+		assert.equal(find(page, node => node.tagName === 'h1').length, 1);
 	}
-	assert.equal(find(document, node => node.tagName === 'h1').length, 1);
-	const sections = links.map(link => find(document, node => attrs(node).id === attrs(link).href.slice(1))[0]);
-	const grouped = sections.flatMap(section => find(section, node => attrs(node)['data-project-id']));
-	assert.equal(grouped.length, find(document, node => attrs(node)['data-project-id']).length);
 });

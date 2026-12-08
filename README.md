@@ -117,13 +117,16 @@ Documentation, Source code and Download; a repository URL must not be presented
 as a binary download. Existing action labels take precedence when sources
 merge, and duplicate destination URLs are removed.
 
-`SOFTWARE_PURPOSES` assigns canonical IDs to Creative media, Operating systems,
-Privacy and security, and Developer and system tools. Projects without an
-assignment remain in General. Base assignments on authored descriptions;
-remote keywords do not establish a purpose or maintenance status. Preserve
-complete catalog coverage, local routes and no-JavaScript jump links. Run
-`test/software-catalog.test.mjs` and `test/e2e/software.spec.ts` when editing
-identity, precedence, actions or groups.
+Software categories and filter facets are defined beside the directory in
+`src/pages/software/_catalog.ts`. Assign values in the existing project's
+`tags` array in software.json, or in the Markdown frontmatter for a project
+with no JSON record. Tags may include several purposes. Use documented
+interfaces and platforms (for example MuSE's GTK and ncurses interfaces or
+[Zenroom's platform archives](https://github.com/dyne/Zenroom/releases)).
+An absent tag means unclassified. All projects remain in the full directory,
+including repositories added by GitHub enrichment. Category pages are static;
+the full directory combines filters across facets and stores them in the URL.
+Test with `test/software-catalog.test.mjs` and `test/e2e/software.spec.ts`.
 
 ### Community and support links
 

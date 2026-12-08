@@ -1,59 +1,32 @@
 ---
-import ProjectCard from '~/components/ProjectCard.astro';
 import Layout from '~/layouts/Layout.astro';
-import softwareList from '~/content/software.json';
-import Software from '~/components/Software.astro';
-import { loadGitHubRepositories } from '~/lib/remote-content.mjs';
-import { groupSoftwareCatalog, normalizeSoftwareCatalog } from '~/lib/software-catalog.mjs';
-
-const featuredIds = ['dynebolic', 'devuan', 'freej', 'tomb', 'jaromail', 'frei0r'];
-const pages = Object.entries(import.meta.glob('/src/pages/software/*.md', { eager: true }))
-	.map(([path, module]) => {
-		const id = path.split('/').pop()!.replace(/\.md$/, '');
-		return { id, url: `/software/${path.split('/').pop()?.replace(/\.md$/, '')}/`, frontmatter: (module as { frontmatter: Record<string, unknown> }).frontmatter };
-	});
-const catalog = normalizeSoftwareCatalog({ local: softwareList, pages, remote: await loadGitHubRepositories() });
-const groups = groupSoftwareCatalog(catalog);
+import { catalog, categories } from './_catalog';
+import ProjectList from './_ProjectList.astro';
+import Filters from './_Filters.astro';
+import './_directory.css';
 ---
-
-<Layout cls="software-directory" content={{ title: 'Software', description: "We've written a lot of code, here is an overview on our collective toolbox for hackers, makers, and dreamers" }}>
+<Layout cls="software-directory" content={{ title: 'Software', description: 'Browse the Dyne.org software catalogue by category, or find tools for your platform and interface.' }}>
 	<div data-software-catalog>
-		<div data-catalog-intro class="catalog-intro">
-			<p>Browse by purpose, or read through the complete catalog below.</p>
-			<nav aria-label="Software by purpose">
-				<ul class="catalog-jumps">
-					{groups.map(group => <li><a href={`#software-${group.id}`}>{group.title}</a></li>)}
-				</ul>
-			</nav>
-		</div>
-		{groups.map(group => (
-			<section id={`software-${group.id}`} aria-labelledby={`software-${group.id}-heading`} tabindex="-1" class="catalog-group">
-				<h2 id={`software-${group.id}-heading`}>{group.title}</h2>
-				{group.projects.filter(project => featuredIds.includes(project.id)).map(project => (
-					<Software headingLevel={3} id={project.id} title={project.title} subtitle={project.subtitle} desc={project.description} descIsHtml={project.descriptionIsHtml} logo={project.logo} url={project.url} actions={project.actions} />
-				))}
-				<div class="grid md:grid-cols-2 gap-8">
-					{group.projects.filter(project => !featuredIds.includes(project.id)).map(project => (
-						<ProjectCard headingLevel={3} title={project.title} url={project.url} actions={project.actions} catalogId={project.id}>
-							{project.descriptionIsHtml ? <Fragment set:html={project.description} /> : project.description}
-						</ProjectCard>
-					))}
-				</div>
-			</section>
-		))}
+		<a class="browse-all" href="#all-software">Browse all software</a>
+		<nav aria-label="Software by purpose" class="categories">
+			{categories.map(category => <a href={`/software/${category.id}/`}>
+				<strong>{category.title}</strong>
+				<span>{category.description}</span>
+			</a>)}
+		</nav>
+		<section id="all-software" aria-labelledby="all-title" tabindex="-1">
+			<h2 id="all-title">All software</h2>
+			<Filters />
+			<ProjectList projects={catalog} heading="h3" />
+		</section>
 	</div>
 </Layout>
-
 <style>
-	:global(.software-directory h1) { overflow-wrap: normal; hyphens: auto; max-width: 100%; font-size: 1.75rem; }
-	@media (max-width: 639px) { :global(.software-directory) { padding-inline: 16px; } }
-	@media (min-width: 640px) { :global(.software-directory h1) { font-size: 3rem; } }
-	.catalog-intro { margin-bottom: 3rem; }
-	.catalog-jumps { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
-	.catalog-jumps li { margin: 0; padding: 0; }
-	.catalog-jumps a { display: inline-block; overflow-wrap: anywhere; text-underline-offset: 0.2em; }
-	.catalog-group { margin-block: 4rem; scroll-margin-block-start: 1rem; }
-	.catalog-group > h2 { margin-block: 0 1.5rem; overflow-wrap: normal; hyphens: auto; font-size: 1.5rem; }
-	@media (min-width: 640px) { .catalog-group > h2 { font-size: 1.75rem; } }
-	:global(.software-directory [data-project-id] p) { overflow-wrap: anywhere; }
+	.categories { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: .8rem 2rem; }
+	.categories a { display: block; padding: 1rem 0; border-top: .22rem solid var(--color-saccent); text-decoration: none; }
+	.categories strong { display: block; font-family: var(--font-sans); font-size: 1.55rem; }
+	.categories a:hover strong { text-decoration: underline; }
+	.categories span { display: block; margin-top: .3rem; font-size: 1rem; line-height: 1.5; }
+	.browse-all { display: inline-block; margin: 1rem 0; font-size: 1.15rem; }
+	#all-title { margin: 1.75rem 0 .5rem; }
 </style>

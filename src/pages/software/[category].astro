@@ -1,0 +1,23 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import { catalog, categories } from './_catalog';
+import ProjectList from './_ProjectList.astro';
+import './_directory.css';
+
+export function getStaticPaths() {
+	return categories.map(category => ({ params: { category: category.id }, props: { category } }));
+}
+const { category } = Astro.props;
+const projects = catalog.filter(project => project.tags?.includes(category.id));
+---
+<Layout cls="software-directory" content={{ title: category.title, description: category.description }}>
+	<nav class="category-nav" aria-label="Software categories">
+		<a href="/software/#all-software">All software</a>
+		{categories.map(item => <a href={`/software/${item.id}/`} aria-current={item.id === category.id ? 'page' : undefined}>{item.title}</a>)}
+	</nav>
+	<ProjectList projects={projects} />
+</Layout>
+<style>
+	.category-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; margin-bottom: 1.5rem; font-size: 1rem; }
+	.category-nav [aria-current] { text-decoration: none; font-weight: 750; }
+</style>
