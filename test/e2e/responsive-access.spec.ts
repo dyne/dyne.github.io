@@ -8,7 +8,7 @@ test('desktop navigation leaves space around the logo at enlarged text', async (
 	for (const route of routes) {
 		await page.goto(route); await page.locator('html').evaluate(element => { element.style.fontSize = '200%'; });
 		await page.evaluate(() => document.fonts.ready);
-		const clear = await page.locator('header').evaluate(header => {
+		const clear = await page.getByRole('banner').evaluate(header => {
 			const logo = header.querySelector('svg')!.getBoundingClientRect();
 			return [...header.querySelectorAll('#d-link-container a')].every(link => {
 				const box = link.getBoundingClientRect(); return box.left >= logo.right + 16 && box.right <= innerWidth;
